@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Spooky dark-night Halloween countdown with glowing pumpkins, drifting fog, bats, and candlelight." />
+  <title>Halloween Countdown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Creepster&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Haunted Fog, Full Moon & Glowing Pumpkins -->
+  <div class="haunt-scene" aria-hidden="true">
+    <div class="blood-moon"></div>
+    <div class="fog fog-1"></div>
+    <div class="fog fog-2"></div>
+
+    <svg class="spooky-horizon" viewBox="0 0 1440 240" preserveAspectRatio="xMidYMax slice">
+      <path d="M0,195 Q320,145 720,192 T1440,178 L1440,240 L0,240 Z" fill="#0d0714" />
+      <!-- Gnarled Dead Tree (Left) -->
+      <path d="M115,215 L125,130 L95,88 M125,148 L158,108 M122,115 L112,68 M142,126 L168,120" stroke="#0b0510" stroke-width="7" stroke-linecap="round" fill="none" />
+
+      <!-- Glowing Jack-o'-Lantern Trio (Right) -->
+      <g class="pumpkin-glow" transform="translate(1150, 146)">
+        <!-- Pumpkin 1 -->
+        <ellipse cx="48" cy="48" rx="34" ry="26" fill="#d85c12" />
+        <ellipse cx="48" cy="48" rx="20" ry="26" fill="#e86f1c" />
+        <rect x="44" y="15" width="8" height="10" rx="2" fill="#2c4a21" />
+        <polygon class="candle-flicker" points="32,42 42,42 37,33" fill="#ffdf73" />
+        <polygon class="candle-flicker" points="54,42 64,42 59,33" fill="#ffdf73" />
+        <path class="candle-flicker" d="M30,54 Q48,68 66,54 L60,57 L54,53 L48,58 L42,53 L36,57 Z" fill="#ffe485" />
+
+        <!-- Pumpkin 2 (Smaller) -->
+        <g transform="translate(82, 16) scale(0.76)">
+          <ellipse cx="48" cy="48" rx="32" ry="25" fill="#c74f0e" />
+          <ellipse cx="48" cy="48" rx="18" ry="25" fill="#de6316" />
+          <rect x="44" y="16" width="8" height="10" rx="2" fill="#2c4a21" />
+          <polygon class="candle-flicker" points="33,43 43,43 38,34" fill="#ffe175" />
+          <polygon class="candle-flicker" points="53,43 63,43 58,34" fill="#ffe175" />
+          <path class="candle-flicker" d="M33,55 Q48,65 63,55 Z" fill="#ffe485" />
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- Minimal Controls -->
+  <div class="controls" role="toolbar" aria-label="Countdown controls">
+    <button id="sound-btn" class="ctrl-btn" type="button" aria-pressed="false" aria-label="Toggle spooky organ chimes" title="Sound: Off">
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <line x1="23" y1="9" x2="17" y2="15" />
+        <line x1="17" y1="9" x2="23" y2="15" />
+      </svg>
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" />
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07" />
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14" />
+      </svg>
+    </button>
+    <button id="share-btn" class="ctrl-btn" type="button" aria-label="Copy link" title="Copy Link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="18" cy="5" r="3" />
+        <circle cx="6" cy="12" r="3" />
+        <circle cx="18" cy="19" r="3" />
+        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+      </svg>
+    </button>
+    <button id="fullscreen-btn" class="ctrl-btn" type="button" aria-label="Toggle fullscreen" title="Fullscreen">
+      <svg class="icon-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="15 3 21 3 21 9" />
+        <polyline points="9 21 3 21 3 15" />
+        <line x1="21" y1="3" x2="14" y2="10" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+      <svg class="icon-compress" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="4 14 10 14 10 20" />
+        <polyline points="20 10 14 10 14 4" />
+        <line x1="14" y1="10" x2="21" y2="3" />
+        <line x1="3" y1="21" x2="10" y2="14" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="final-pulse" class="final-pulse" aria-hidden="true"></div>
+
+  <main class="stage" id="stage">
+    <header class="hero-header">
+      <p class="eyebrow" id="target-date-label">October 31</p>
+      <h1 class="title">Halloween</h1>
+      <div id="milestone-badge" class="milestone-badge" hidden></div>
+    </header>
+
+    <!-- Tombstone-Arched Candlelit Cards -->
+    <section class="countdown" id="countdown" aria-live="polite" aria-atomic="true" aria-label="Time remaining until Halloween">
+      <div class="tomb-card" data-unit="days">
+        <div class="digits" id="days-digits"></div>
+        <span class="unit-label">Days</span>
+      </div>
+      <div class="tomb-card" data-unit="hours">
+        <div class="digits" id="hours-digits"></div>
+        <span class="unit-label">Hours</span>
+      </div>
+      <div class="tomb-card" data-unit="minutes">
+        <div class="digits" id="minutes-digits"></div>
+        <span class="unit-label">Minutes</span>
+      </div>
+      <div class="tomb-card" data-unit="seconds">
+        <div class="digits" id="seconds-digits"></div>
+        <span class="unit-label">Seconds</span>
+      </div>
+    </section>
+
+    <div class="progress-wrap" aria-label="Progress toward Halloween">
+      <div class="progress-meta">
+        <span id="progress-label">Darkness gathering toward Oct 31</span>
+        <span id="progress-percent">0%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+    </div>
+
+    <p class="fact-line" id="fact-text" aria-live="polite"></p>
+  </main>
+
+  <section class="celebration" id="celebration" aria-live="assertive" hidden>
+    <div class="celebration-card">
+      <h2 class="celebration-title">Happy Halloween!</h2>
+      <p class="celebration-sub">The witching hour is here — light the lanterns, summon the thrills, and enjoy the spookiest night of the year.</p>
+      <p class="celebration-hint">Tap anywhere to unleash bats & pumpkin embers</p>
+    </div>
+  </section>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
